@@ -84,11 +84,15 @@ const MyCourses = () => {
                     {purchase.trainerId?.name && (
                       <p className="mt-4 text-sm text-slate-500">Trainer: <span className="font-medium text-slate-700">{purchase.trainerId.name}</span></p>
                     )}
+<<<<<<< HEAD
                     
             
                     <Link to={`/courses/${course._id}`} className="mt-5 block w-full rounded-xl bg-indigo-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-indigo-700">open Course</Link>
 
                     
+=======
+                    <Link to={`/courses/${course._id}`} className="mt-5 block w-full rounded-xl bg-indigo-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-indigo-700">Open Course</Link>
+>>>>>>> 37de7caa29246a514bf8d7c38df39d9a985cf825
                   </div>
                 </article>
               );
