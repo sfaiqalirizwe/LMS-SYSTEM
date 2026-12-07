@@ -65,7 +65,6 @@ export const verifyPurchaseSession = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-<<<<<<< HEAD
       // paymentStatus: purchase.paymentStatus,,
       count: purchases.length,
       purchase
@@ -75,11 +74,8 @@ export const verifyPurchaseSession = async (req, res) => {
   // purchases
 });
     
-=======
-      paymentStatus: purchase.paymentStatus,
-      purchase
-    });
->>>>>>> 37de7caa29246a514bf8d7c38df39d9a985cf825
+
+
   } catch (error) {
     console.error("Verify purchase session error:", error);
     return res.status(500).json({
@@ -94,7 +90,6 @@ export const checkCourseAccess = async (req, res) => {
   try {
     const { courseId } = req.params;
 
-<<<<<<< HEAD
     // const purchase = await Purchase.findOne({
     //   studentId: req.user.id,
     //   courseId,
@@ -109,15 +104,6 @@ export const checkCourseAccess = async (req, res) => {
   .populate("courseId")
   .populate("trainerId", "name email")
   .sort({ createdAt: -1 });
-=======
-    const purchase = await Purchase.findOne({
-      studentId: req.user.id,
-      courseId,
-      paymentStatus: "paid"
-    })
-      .populate("courseId")
-      .populate("trainerId", "name email");
->>>>>>> 37de7caa29246a514bf8d7c38df39d9a985cf825
 
     if (!purchase) {
       return res.status(200).json({ success: true, hasAccess: false });

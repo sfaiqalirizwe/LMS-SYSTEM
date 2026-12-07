@@ -145,12 +145,9 @@ export const createCheckoutSession = async (req, res) => {
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-<<<<<<< HEAD
       managed_payments: {
   enabled: false
 },
-=======
->>>>>>> 37de7caa29246a514bf8d7c38df39d9a985cf825
 
       line_items: [
         {
