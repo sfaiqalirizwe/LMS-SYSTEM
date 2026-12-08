@@ -22,6 +22,11 @@ const CourseDetail = () => {
         );
 
         setCourse(data.course);
+        console.log("Course Image:", data.course.courseImage);
+console.log(
+  "Final Image URL:",
+  getImageUrl(data.course.courseImage)
+);
 
       } catch (error) {
         console.error(error);
@@ -87,10 +92,12 @@ const getYouTubeEmbedUrl = (url) => {
       return "";
     }
 
+ 
     return `https://www.youtube.com/embed/${videoId}`;
   } catch {
     return "";
   }
+     
 };
 
   // ==============================

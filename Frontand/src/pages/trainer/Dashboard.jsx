@@ -128,46 +128,42 @@ const handleConnectStripe = async () => {
   // IMAGE UPLOAD
   // =========================
 
-  const handleImageUpload = async (e) => {
-    const file = e.target.files[0];
 
-    if (!file) return;
+const handleImageUpload = async (e) => {
+  const file = e.target.files[0];
 
-    try {
-      setUploading(true);
-      setError("");
+  if (!file) return;
 
-      const formData = new FormData();
+  try {
+    setUploading(true);
+    setError("");
 
-      formData.append("courseImage", file);
+    const formData = new FormData();
+    formData.append("courseImage", file);
 
-      const { data } = await api.post(
-        "/upload",
-        formData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data"
-          }
-        }
-      );
+    const { data } = await api.post("/upload", formData);
+    console.log("Upload response:", data);
 
-      setForm((prev) => ({
-        ...prev,
-        courseImage: data.imageUrl
-      }));
+    setForm((prev) => ({
+      ...prev,
+      courseImage: data.imageUrl
+    }));
 
-      setSuccess("Image uploaded successfully");
-    } catch (error) {
-      console.error(error);
+    setSuccess("Image uploaded successfully");
 
-      setError(
-        error.response?.data?.message ||
-        "Image upload failed"
-      );
-    } finally {
-      setUploading(false);
-    }
-  };
+    console.log("Uploaded Image URL:", data.imageUrl);
+
+  } catch (error) {
+    console.error("Image Upload Error:", error.response?.data || error);
+
+    setError(
+      error.response?.data?.message ||
+      "Image upload failed"
+    );
+  } finally {
+    setUploading(false);
+  }
+};
 
   // =========================
   // CREATE COURSE
@@ -753,22 +749,19 @@ const handleConnectStripe = async () => {
                 )}
 
                 {form.courseImage && (
+  <div className="mt-4">
+    <p className="mb-2 text-sm font-medium text-slate-600">
+      Preview
+    </p>
 
-                  <div className="mt-4">
-
-                    <p className="mb-2 text-sm font-medium text-slate-600">
-                      Preview
-                    </p>
-
-                    <img
-                      src={getImageUrl(form.courseImage)}
-                      alt="Course preview"
-                      className="h-48 w-full rounded-xl object-cover"
-                    />
-
-                  </div>
-
-                )}
+    <img
+      src={form.courseImage}
+      alt="Course preview"
+      className="h-48 w-full rounded-xl object-cover"
+      onError={() => console.log("Image URL is not loading:", form.courseImage)}
+    />
+  </div>
+)}
 
               </div>
 
