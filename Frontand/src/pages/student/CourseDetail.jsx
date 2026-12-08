@@ -65,7 +65,6 @@ const handlePurchase = async () => {
   }
 };
 
-<<<<<<< HEAD
 const getYouTubeEmbedUrl = (url) => {
   if (!url) return "";
 
@@ -94,8 +93,6 @@ const getYouTubeEmbedUrl = (url) => {
   }
 };
 
-=======
->>>>>>> 37de7caa29246a514bf8d7c38df39d9a985cf825
   // ==============================
   // LOADING
   // ==============================
@@ -276,7 +273,6 @@ const getYouTubeEmbedUrl = (url) => {
           COURSE INFORMATION
       ========================== */}
 
-<<<<<<< HEAD
       {/* COURSE VIDEO */}
 
 <section className="mx-auto max-w-7xl px-4 py-10">
@@ -313,12 +309,6 @@ const getYouTubeEmbedUrl = (url) => {
   </div>
 
 </section>
-=======
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-
-        <div className="grid gap-8 lg:grid-cols-3">
-
->>>>>>> 37de7caa29246a514bf8d7c38df39d9a985cf825
 
           {/* ABOUT */}
 
@@ -395,11 +385,8 @@ const getYouTubeEmbedUrl = (url) => {
                     Approved
                   </span>
 
-<<<<<<< HEAD
                   
 
-=======
->>>>>>> 37de7caa29246a514bf8d7c38df39d9a985cf825
                 </div>
 
               </div>
@@ -410,15 +397,9 @@ const getYouTubeEmbedUrl = (url) => {
 
         </div>
 
-<<<<<<< HEAD
 
 
     
-=======
-      </section>
-
-    </div>
->>>>>>> 37de7caa29246a514bf8d7c38df39d9a985cf825
   );
 };
 
